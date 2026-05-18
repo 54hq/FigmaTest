@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>玩家信息</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <h1>玩家信息</h1>
+
+      <section class="profile-window" aria-label="玩家信息界面">
+        <button class="close-btn" type="button" aria-label="关闭">×</button>
+
+        <img class="hero-art" src="./assets/profile-hero.svg" alt="" aria-hidden="true" />
+        <div class="ui-vignette" aria-hidden="true"></div>
+
+        <aside class="left-panel">
+          <section class="player-card">
+            <button class="avatar" id="avatarBtn" type="button" aria-label="查看头像资料">
+              <span class="avatar-face"></span>
+            </button>
+            <div class="player-meta">
+              <h2>玩家名称七个字</h2>
+              <p>生日：01月01日</p>
+              <p>
+                UID：0000000000
+                <button class="icon-copy" id="copyUid" type="button" aria-label="复制 UID"></button>
+                <button class="icon-menu" id="openMenu" type="button" aria-label="更多操作"></button>
+              </p>
+            </div>
+          </section>
+
+          <button class="signature" id="signatureBtn" type="button">这是个性签名你就随便写一行</button>
+
+          <section class="rank-card">
+            <h3>OK等级 <span>00</span></h3>
+            <div class="rank-lines">
+              <strong>万事等级</strong><b>Lv.00</b>
+              <strong>企业等级</strong><b>XX级&nbsp;&nbsp;Lv.00</b>
+            </div>
+          </section>
+
+          <section class="showcase" aria-labelledby="roleTitle">
+            <header>
+              <h3 id="roleTitle">角色展示</h3>
+              <button id="roleEdit" type="button" aria-label="编辑角色展示"></button>
+            </header>
+            <div class="cards" id="roleCards"></div>
+          </section>
+
+          <section class="showcase moon" aria-labelledby="moonTitle">
+            <header>
+              <h3 id="moonTitle">月灵收集</h3>
+              <button id="moonEdit" type="button" aria-label="编辑月灵收集"></button>
+            </header>
+            <div class="cards moon-cards" id="moonCards"></div>
+          </section>
+        </aside>
+
+        <nav class="corner-nav" aria-label="右下角导航">
+          <button type="button"><span>研究总览</span></button>
+          <button type="button"><span>运营</span></button>
+          <button type="button" class="active"><span>科技</span></button>
+          <button type="button"><span>更多</span></button>
+        </nav>
+        <p class="fine-print">©STARS STUDIO ALL RIGHTS RESERVED</p>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <dialog class="modal" id="editModal">
+      <form method="dialog" class="modal-box">
+        <button class="modal-close" type="submit" aria-label="关闭">×</button>
+        <header class="modal-head">
+          <h2 id="modalTitle">角色展示</h2>
+          <div class="tabs">
+            <button class="tab active" type="button" data-tab="owned">已拥有</button>
+            <button class="tab" type="button" data-tab="all">全部</button>
+          </div>
+        </header>
+        <section class="modal-content">
+          <div class="selected-area">
+            <p id="selectedHint">请选择展示角色</p>
+            <div class="selected-slots" id="selectedSlots"></div>
+            <button class="save-small" id="clearSelected" type="button">清空已选</button>
+          </div>
+          <div class="library" id="library"></div>
+        </section>
+        <footer class="modal-footer">
+          <button class="secondary" id="cancelModal" type="submit">取消</button>
+          <button class="primary" id="confirmModal" value="confirm" type="submit">确认</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog class="modal compact" id="signatureModal">
+      <form method="dialog" class="modal-box">
+        <button class="modal-close" type="submit" aria-label="关闭">×</button>
+        <header class="modal-head">
+          <h2>修改个性签名</h2>
+        </header>
+        <textarea id="signatureInput" maxlength="20"></textarea>
+        <p class="count"><span id="signatureCount">0</span>/20</p>
+        <footer class="modal-footer">
+          <button class="secondary" type="submit">取消</button>
+          <button class="primary" id="saveSignature" value="confirm" type="submit">保存</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog class="popover" id="menuPopover">
+      <form method="dialog">
+        <button type="button" id="copyName">复制名称</button>
+        <button type="button" id="copyId">复制UID</button>
+        <button type="button" id="report">举报</button>
+        <button type="submit">取消</button>
+      </form>
+    </dialog>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
